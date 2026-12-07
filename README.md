@@ -23,7 +23,8 @@ This project aims to develop a software companion application for *Lasers & Feel
 * **US-08 (Session Notes):** As a GM, I want to save brief notes about NPCs and active threats during the game so that I can maintain continuity across scenes.
 
 ## Sprint 1 backlog
-* (Not started) **US-01 (Character Creation):** As a Player, I want to select my character's style, role, number (2–5), and goal so that I can quickly set up my crew member for a game session.
-* (Not started) **US-02 (Dice Rolling):** As a Player, I want to roll 1d6 to 3d6 against my character number so that the app automatically calculates successes and detects *Laser Feelings*.
-* (Not started) **US-05 (Adventure Generator):** As a GM, I want to randomly generate a space adventure prompt (threat, target, and complication) so that I can prepare a session in seconds.
-* (Not started) **US-06 (Ship Setup):** As a GM, I want to configure and display the crew's ship strengths and weakness so that all players can reference them during play.
+## Sprint 1 backlog
+* (Done) **US-01 (Character Creation):** As a Player, I want to select my character's style, role, number (2–5), and goal so that I can quickly set up my crew member for a game session.
+* (Done) **US-02 (Dice Rolling):** As a Player, I want to roll 1d6 to 3d6 against my character number so that the app automatically calculates successes and detects *Laser Feelings*.
+* (Done) **US-05 (Adventure Generator):** As a GM, I want to randomly generate a space adventure prompt (threat, target, and complication) so that I can prepare a session in seconds.
+* (Done) **US-06 (Ship Setup):** As a GM, I want to configure and display the crew's ship strengths and weakness so that all players can reference them during play.
