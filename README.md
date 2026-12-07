@@ -19,7 +19,11 @@ This project aims to develop a software companion application for *Lasers & Feel
 ### Player User Stories
 * **US-01 (Character Creation):** As a Player, I want to select my character's style, role, number (2–5), and goal so that I can quickly set up my crew member for a game session.
 * **US-02 (Dice Rolling):** As a Player, I want to roll 1d6 to 3d6 against my character number so that the app automatically calculates successes and detects *Laser Feelings*.
+* **US-03 (Character Sheet View):** As a Player, I want to view and edit my character's name, goal, and equipment during a session so that I can keep track of story updates.
+* **US-04 (Help & Prepared Modifiers):** As a Player, I want to easily toggle extra dice for being "Prepared" or "Helped" before rolling so that my dice pool accurately reflects the situation.
 
 ### GM User Stories
-* **US-03 (Adventure Generator):** As a GM, I want to randomly generate a space adventure prompt (threat, target, and complication) so that I can prepare a session in seconds.
-* **US-04 (Ship Setup):** As a GM, I want to configure and display the crew's ship strengths and weakness so that all players can reference them during play.
+* **US-05 (Adventure Generator):** As a GM, I want to randomly generate a space adventure prompt (threat, target, and complication) so that I can prepare a session in seconds.
+* **US-06 (Ship Setup):** As a GM, I want to configure and display the crew's ship strengths and weakness so that all players can reference them during play.
+* **US-07 (Crew Overview):** As a GM, I want to view all active players' character numbers, roles, and goals on one screen so that I can tailor challenges to the crew.
+* **US-08 (Session Notes):** As a GM, I want to save brief notes about NPCs and active threats during the game so that I can maintain continuity across scenes.
