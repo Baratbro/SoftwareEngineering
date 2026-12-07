@@ -1,143 +1,148 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lasers & Feelings Companion</title>
-  <style>
-    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; max-width: 900px; margin: 0 auto; padding: 20px; }
-    h1 { text-align: center; color: #38bdf8; letter-spacing: 1px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; }
-    h2 { margin-top: 0; font-size: 1.15rem; color: #f472b6; }
-    label { display: block; margin-top: 10px; font-size: 0.9rem; color: #cbd5e1; }
-    input, select, button { width: 100%; padding: 8px; margin-top: 4px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; box-sizing: border-box; }
-    button { background: #0284c7; border: none; font-weight: bold; cursor: pointer; margin-top: 14px; }
-    button:hover { background: #0369a1; }
-    .gm-btn { background: #db2777; }
-    .gm-btn:hover { background: #be185d; }
-    .output { margin-top: 12px; padding: 10px; background: #0f172a; border-left: 4px solid #38bdf8; border-radius: 4px; font-size: 0.95rem; line-height: 1.4; }
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-weight: bold; margin-right: 4px; }
-    .laser { background: #0284c7; }
-    .feeling { background: #db2777; }
-    .exact { background: #eab308; color: #000; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lasers and Feelings Tool</title>
 </head>
 <body>
-  <h1>🚀 LASERS & FEELINGS</h1>
-  <div class="grid">
-    <!-- US-01: Character Creation -->
-    <div class="card">
-      <h2>US-01: Character Creation</h2>
-      <label>Name <input id="charName" placeholder="e.g., Captain Nova" /></label>
-      <label>Style
-        <select id="charStyle">
-          <option>Alien</option><option>Android</option><option>Dangerous</option>
-          <option>Heroic</option><option>Hot-Shot</option><option>Intrepid</option><option>Savvy</option>
-        </select>
-      </label>
-      <label>Role
-        <select id="charRole">
-          <option>Doctor</option><option>Envoy</option><option>Engineer</option>
-          <option>Explorer</option><option>Pilot</option><option>Scientist</option><option>Soldier</option>
-        </select>
-      </label>
-      <label>Number (2 = Feelings, 5 = Lasers)
-        <select id="charNum">
-          <option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option>
-        </select>
-      </label>
-      <label>Personal Goal <input id="charGoal" placeholder="e.g., Discover new life" /></label>
-      <button onclick="saveChar()">Save Character</button>
-      <div class="output" id="charSummary">No character saved yet.</div>
+    <h1>Lasers &amp; Feelings</h1>
+
+    <h2>Character Creation</h2>
+    <div>
+        <label for="characterName">Character Name:</label>
+        <input type="text" id="characterName" placeholder="e.g. Jim Powers">
     </div>
 
-    <!-- US-02: Dice Roller -->
-    <div class="card">
-      <h2>US-02: Dice Roller</h2>
-      <label>Action Type
-        <select id="rollType">
-          <option value="lasers">Lasers (Roll UNDER Number)</option>
-          <option value="feelings">Feelings (Roll OVER Number)</option>
+    <br>
+
+    <div>
+        <label for="characterStyle">Style:</label>
+        <select id="characterStyle">
+            <option value="">-- Choose Style --</option>
+            <option value="Alien">Alien</option>
+            <option value="Android">Android</option>
+            <option value="Dangerous">Dangerous</option>
+            <option value="Heroic">Heroic</option>
+            <option value="Hot-Shot">Hot-Shot</option>
+            <option value="Intrepid">Intrepid</option>
+            <option value="Savvy">Savvy</option>
         </select>
-      </label>
-      <label>Dice Pool
+    </div>
+
+    <br>
+
+    <div>
+        <label for="characterRole">Role:</label>
+        <select id="characterRole">
+            <option value="">-- Choose Role --</option>
+            <option value="Doctor">Doctor</option>
+            <option value="Envoy">Envoy</option>
+            <option value="Engineer">Engineer</option>
+            <option value="Explorer">Explorer</option>
+            <option value="Pilot">Pilot</option>
+            <option value="Scientist">Scientist</option>
+            <option value="Soldier">Soldier</option>
+        </select>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="characterNumber">Number (2-5):</label>
+        <select id="characterNumber">
+            <option value="2">2</option>
+            <option value="3" selected>3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+        </select>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="characterGoal">Goal:</label>
+        <input type="text" id="characterGoal" placeholder="e.g. Explore unknown space">
+    </div>
+
+    <hr>
+
+    <h2>Dice Roller</h2>
+    <div>
+        <label for="actionType">Action:</label>
+        <select id="actionType">
+            <option value="lasers">Lasers (Roll under)</option>
+            <option value="feelings">Feelings (Roll over)</option>
+        </select>
+        <label for="diceCount">Dice:</label>
         <select id="diceCount">
-          <option value="1">1d6 (Standard)</option>
-          <option value="2">2d6 (Prepared / Helped)</option>
-          <option value="3">3d6 (Expert)</option>
+            <option value="1">1d6</option>
+            <option value="2">2d6</option>
+            <option value="3">3d6</option>
         </select>
-      </label>
-      <button onclick="rollDice()">Roll Dice</button>
-      <div class="output" id="rollResult">Select action and roll!</div>
+        <button onclick="throwDice();" type="button">Throw</button>
+        <p>Result: <span id="result"></span></p>
     </div>
 
-    <!-- US-05: Adventure Generator -->
-    <div class="card">
-      <h2>US-05: GM Adventure Generator</h2>
-      <p style="font-size:0.9rem;color:#cbd5e1;">Generate a random space mission prompt.</p>
-      <button class="gm-btn" onclick="genAdventure()">Generate Adventure</button>
-      <div class="output" id="advOutput">Click to generate a mission.</div>
+    <hr>
+
+    <h2>GM Tools</h2>
+    <div>
+        <button onclick="generateAdventure();" type="button">Generate Adventure</button>
+        <p>Adventure: <span id="adventureResult"></span></p>
     </div>
 
-    <!-- US-06: Ship Setup -->
-    <div class="card">
-      <h2>US-06: Scout Ship "Raptor"</h2>
-      <label>Strength 1
-        <select id="shipStr1"><option>Fast</option><option>Nimble</option><option>Well-Armed</option><option>Powerful Shields</option><option>Superior Sensors</option><option>Cloaking Device</option><option>Fightercraft</option></select>
-      </label>
-      <label>Strength 2
-        <select id="shipStr2"><option>Fast</option><option selected>Nimble</option><option>Well-Armed</option><option>Powerful Shields</option><option>Superior Sensors</option><option>Cloaking Device</option><option>Fightercraft</option></select>
-      </label>
-      <label>Weakness
-        <select id="shipWeak"><option>Fuel Hog</option><option>Only One Medical Pod</option><option>Horrible Circuit Breakers</option><option>Grim Reputation</option></select>
-      </label>
-      <button class="gm-btn" onclick="saveShip()">Update Ship</button>
-      <div class="output" id="shipOutput">Raptor: Fast, Nimble | Weakness: Fuel Hog</div>
+    <div>
+        <label for="shipStrength">Ship Strength:</label>
+        <select id="shipStrength">
+            <option value="Fast">Fast</option>
+            <option value="Nimble">Nimble</option>
+            <option value="Well-Armed">Well-Armed</option>
+            <option value="Cloaking Device">Cloaking Device</option>
+        </select>
+        <label for="shipWeakness">Weakness:</label>
+        <select id="shipWeakness">
+            <option value="Fuel Hog">Fuel Hog</option>
+            <option value="Only One Medical Pod">Only One Medical Pod</option>
+            <option value="Horrible Circuit Breakers">Horrible Circuit Breakers</option>
+            <option value="Grim Reputation">Grim Reputation</option>
+        </select>
     </div>
-  </div>
 
-  <script>
-    function saveChar() {
-      const name = document.getElementById('charName').value || 'Unnamed Crew';
-      const style = document.getElementById('charStyle').value;
-      const role = document.getElementById('charRole').value;
-      const num = document.getElementById('charNum').value;
-      const goal = document.getElementById('charGoal').value || 'Explore the unknown';
-      document.getElementById('charSummary').innerHTML = `<strong>${name}</strong> — ${style} ${role} (Number: <strong>${num}</strong>)<br>Goal: <em>${goal}</em>`;
-    }
+    <script>
+        function throwDice() {
+            let num = parseInt(document.getElementById("characterNumber").value);
+            let action = document.getElementById("actionType").value;
+            let count = parseInt(document.getElementById("diceCount").value);
+            let rolls = [];
+            let successes = 0;
+            let laserFeelings = false;
 
-    function rollDice() {
-      const num = parseInt(document.getElementById('charNum').value);
-      const type = document.getElementById('rollType').value;
-      const count = parseInt(document.getElementById('diceCount').value);
-      let successes = 0, exact = false, rollsHtml = '';
+            for (let i = 0; i < count; i++) {
+                let d = Math.floor((Math.random() * 6) + 1);
+                rolls.push(d);
+                if (d === num) {
+                    laserFeelings = true;
+                    successes++;
+                } else if ((action === "lasers" && d < num) || (action === "feelings" && d > num)) {
+                    successes++;
+                }
+            }
 
-      for (let i = 0; i < count; i++) {
-        const d = Math.floor(Math.random() * 6) + 1;
-        if (d === num) { exact = true; successes++; rollsHtml += `<span class="badge exact">${d} (LF!)</span>`; }
-        else if ((type === 'lasers' && d < num) || (type === 'feelings' && d > num)) { successes++; rollsHtml += `<span class="badge ${type === 'lasers' ? 'laser' : 'feeling'}">${d}</span>`; }
-        else { rollsHtml += `<span class="badge" style="background:#475569">${d}</span>`; }
-      }
-      const outcome = successes === 0 ? '❌ Failure (Complication!)' : successes === 1 ? '⚠️ Barely Succeeds' : successes === 2 ? '✅ Clean Success!' : '🌟 Critical Success!';
-      document.getElementById('rollResult').innerHTML = `Target (${type.toUpperCase()}): <strong>${num}</strong><br>Rolls: ${rollsHtml}<br><strong>${outcome}</strong>${exact ? '<br>✨ <em>LASER FEELINGS! Ask the GM a question.</em>' : ''}`;
-    }
+            let text = rolls.join(", ") + " (" + successes + " success(es))";
+            if (laserFeelings) {
+                text += " - LASER FEELINGS!";
+            }
+            document.getElementById("result").innerText = text;
+        }
 
-    function genAdventure() {
-      const threats = ['Zorgon the Conqueror', 'The Hive Armada', 'Rogue AI "Overmind"', 'Space Pirates', 'Void Leviathan', 'Cyber-Cultists'];
-      const wants = ['destroy', 'steal', 'enslave', 'corrupt', 'capture', 'colonize'];
-      const targets = ['the Starbase Omega', 'a peaceful alien colony', 'the Galactic Council ship', 'an ancient Dyson sphere', 'the Consortium flagship'];
-      const twists = ['it is a trap!', 'a crew member has a secret tie to it.', 'the station is falling into a black hole.', 'diplomacy is strictly required.'];
-      const pick = arr => arr[Math.floor(Math.random() * arr.length)];
-      document.getElementById('advOutput').innerHTML = `<strong>Mission:</strong> ${pick(threats)} wants to <strong>${pick(wants)}</strong> ${pick(targets)}, but <em>${pick(twists)}</em>`;
-    }
-
-    function saveShip() {
-      const s1 = document.getElementById('shipStr1').value;
-      const s2 = document.getElementById('shipStr2').value;
-      const w = document.getElementById('shipWeak').value;
-      document.getElementById('shipOutput').innerHTML = `<strong>Raptor:</strong> ${s1}, ${s2}<br><strong>Weakness:</strong> ${w}`;
-    }
-  </script>
+        function generateAdventure() {
+            let threats = ["Zorgon the Conqueror", "The Hive Armada", "Rogue AI", "Space Pirates"];
+            let targets = ["Starbase Omega", "a peaceful colony", "the Galactic Council ship", "an ancient relic"];
+            let t = threats[Math.floor(Math.random() * threats.length)];
+            let g = targets[Math.floor(Math.random() * targets.length)];
+            document.getElementById("adventureResult").innerText = t + " threatens " + g + "!";
+        }
+    </script>
 </body>
 </html>
