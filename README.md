@@ -23,7 +23,7 @@ This project aims to develop a software companion application for *Lasers & Feel
 * (Done) **US-06 (Ship Setup):** As a GM, I want to configure and display the crew's ship strengths and weakness so that all players can reference them during play.
 
 ## Sprint 2 backlog
-* (Not started) **US-03 (Character Sheet View):** As a Player, I want to view and edit my character's name, goal, and equipment during a session so that I can keep track of story updates.
-* (Not started) **US-04 (Help & Prepared Modifiers):** As a Player, I want to easily toggle extra dice for being "Prepared" or "Helped" before rolling so that my dice pool accurately reflects the situation.
-* (Not started) **US-07 (Crew Overview):** As a GM, I want to view all active players' character numbers, roles, and goals on one screen so that I can tailor challenges to the crew.
-* (Not started) **US-08 (Session Notes):** As a GM, I want to save brief notes about NPCs and active threats during the game so that I can maintain continuity across scenes.
+* (Done) **US-03 (Character Sheet View):** As a Player, I want to view and edit my character's name, goal, and equipment during a session so that I can keep track of story updates.
+* (Done) **US-04 (Help & Prepared Modifiers):** As a Player, I want to easily toggle extra dice for being "Prepared" or "Helped" before rolling so that my dice pool accurately reflects the situation.
+* (Done) **US-07 (Crew Overview):** As a GM, I want to view all active players' character numbers, roles, and goals on one screen so that I can tailor challenges to the crew.
+* (Done) **US-08 (Session Notes):** As a GM, I want to save brief notes about NPCs and active threats during the game so that I can maintain continuity across scenes.

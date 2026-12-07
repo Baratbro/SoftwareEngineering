@@ -8,7 +8,7 @@
 <body>
     <h1>Lasers &amp; Feelings</h1>
 
-    <h2>Character Creation</h2>
+    <h2>Character Creation &amp; Sheet (US-01, US-03)</h2>
     <div>
         <label for="characterName">Character Name:</label>
         <input type="text" id="characterName" placeholder="e.g. Jim Powers">
@@ -65,28 +65,37 @@
         <input type="text" id="characterGoal" placeholder="e.g. Explore unknown space">
     </div>
 
+    <br>
+
+    <div>
+        <label for="characterEquipment">Equipment:</label>
+        <input type="text" id="characterEquipment" value="Consortium uniform, communicator, pistol">
+    </div>
+
+    <br>
+
+    <div>
+        <button onclick="addToCrew();" type="button">Save &amp; Add to Crew</button>
+    </div>
+
     <hr>
 
-    <h2>Dice Roller</h2>
+    <h2>Dice Roller (US-02, US-04)</h2>
     <div>
         <label for="actionType">Action:</label>
         <select id="actionType">
             <option value="lasers">Lasers (Roll under)</option>
             <option value="feelings">Feelings (Roll over)</option>
         </select>
-        <label for="diceCount">Dice:</label>
-        <select id="diceCount">
-            <option value="1">1d6</option>
-            <option value="2">2d6</option>
-            <option value="3">3d6</option>
-        </select>
+        <label><input type="checkbox" id="isPrepared"> Prepared (+1d6)</label>
+        <label><input type="checkbox" id="isHelped"> Helped (+1d6)</label>
         <button onclick="throwDice();" type="button">Throw</button>
         <p>Result: <span id="result"></span></p>
     </div>
 
     <hr>
 
-    <h2>GM Tools</h2>
+    <h2>GM Tools (US-05, US-06, US-07, US-08)</h2>
     <div>
         <button onclick="generateAdventure();" type="button">Generate Adventure</button>
         <p>Adventure: <span id="adventureResult"></span></p>
@@ -109,11 +118,39 @@
         </select>
     </div>
 
+    <br>
+
+    <div>
+        <strong>Crew Overview:</strong>
+        <ul id="crewList"></ul>
+    </div>
+
+    <div>
+        <label for="gmNotes">GM Session Notes:</label><br>
+        <textarea id="gmNotes" rows="3" cols="40" placeholder="Notes about NPCs and active threats..."></textarea>
+    </div>
+
     <script>
+        function addToCrew() {
+            let name = document.getElementById("characterName").value || "Unnamed";
+            let style = document.getElementById("characterStyle").value || "Crew";
+            let role = document.getElementById("characterRole").value || "Member";
+            let num = document.getElementById("characterNumber").value;
+            let goal = document.getElementById("characterGoal").value || "None";
+            let equip = document.getElementById("characterEquipment").value || "Standard gear";
+
+            let li = document.createElement("li");
+            li.innerText = name + " (" + style + " " + role + ", #" + num + ") - Goal: " + goal + " | Gear: " + equip;
+            document.getElementById("crewList").appendChild(li);
+        }
+
         function throwDice() {
             let num = parseInt(document.getElementById("characterNumber").value);
             let action = document.getElementById("actionType").value;
-            let count = parseInt(document.getElementById("diceCount").value);
+            let count = 1;
+            if (document.getElementById("isPrepared").checked) count++;
+            if (document.getElementById("isHelped").checked) count++;
+
             let rolls = [];
             let successes = 0;
             let laserFeelings = false;
@@ -129,7 +166,7 @@
                 }
             }
 
-            let text = rolls.join(", ") + " (" + successes + " success(es))";
+            let text = count + "d6 -> [" + rolls.join(", ") + "] (" + successes + " success(es))";
             if (laserFeelings) {
                 text += " - LASER FEELINGS!";
             }
